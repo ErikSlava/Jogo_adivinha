@@ -42,7 +42,7 @@
     <audio id="musica-fundo" src="audio/Doki Doki Literature Club! OST - Doki Doki Literature Club! (Main Theme) - Team Salvato.mp3" loop preload="auto"></audio>
 
     <button id="botao-musica" class="botao-musica" onclick="toggleMusica()" aria-label="Ligar ou desligar música">
-      🔇
+      ON
     </button>
 
     <script>
@@ -52,16 +52,16 @@
       function toggleMusica() {
         if (musica.paused) {
           musica.play();
-          botaoMusica.textContent = '🔊';
+          botaoMusica.textContent = 'ON';
         } else {
           musica.pause();
-          botaoMusica.textContent = '🔇';
+          botaoMusica.textContent = 'OFF';
         }
       }
 
       document.addEventListener('click', function iniciarMusica() {
         musica.play().then(() => {
-          botaoMusica.textContent = '🔊';
+          botaoMusica.textContent = 'ON';
         }).catch(() => {});
         document.removeEventListener('click', iniciarMusica);
       }, { once: true });
